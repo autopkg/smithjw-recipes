@@ -47,10 +47,14 @@ work — copy a migrated app instead.
 There is no `mise`/`fnox` here yet, so run autopkg directly from the repo root:
 
 ```bash
-export GITHUB_TOKEN=$(gh auth token)
+defaults write com.github.autopkg GITHUB_TOKEN "$(gh auth token)"
 autopkg run <App>/<App>.download.recipe.yaml -vvv --search-dir=.
 autopkg run <App>/<App>.pkg.recipe.yaml -vvv --search-dir=.
 ```
+
+AutoPkg reads the token from its `GITHUB_TOKEN` preference or `~/.autopkg_gh_token`, not
+from the environment, so an exported `GITHUB_TOKEN` leaves runs anonymous and subject to
+GitHub's 60-requests-an-hour limit.
 
 `--search-dir=.` resolves custom processors (`URLDownloaderPython` ships in `jgstew-recipes`;
 `FriendlyPathDeleter` in this repo's `SharedProcessors/`). `download` + `pkg` need **no**
