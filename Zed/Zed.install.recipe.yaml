@@ -1,0 +1,13 @@
+Description: Downloads the selected architecture build of Zed, packages it, then installs.
+Identifier: com.github.smithjw.install.Zed
+ParentRecipe: com.github.smithjw.pkg.Zed
+MinimumVersion: '2.9'
+
+Input:
+  NAME: Zed
+  SOFTWARE_TITLE: Zed
+  ARCHITECTURE: 'arm64'
+  DOWNLOAD_TYPE: 'aarch64'
+
+Process:
+  - Processor: Installer

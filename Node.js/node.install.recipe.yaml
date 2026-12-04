@@ -1,0 +1,11 @@
+Description: Downloads the latest version of Node.js, packages it, then installs.
+Identifier: com.github.smithjw.install.node
+ParentRecipe: com.github.smithjw.pkg.node
+MinimumVersion: '2.9'
+
+Input:
+  NAME: Node.js
+  SOFTWARE_TITLE: node
+
+Process:
+  - Processor: Installer
