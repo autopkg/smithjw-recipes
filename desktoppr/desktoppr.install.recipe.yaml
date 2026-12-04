@@ -1,0 +1,11 @@
+Description: Downloads the most recent signed release pkg of desktoppr from GitHub, then installs.
+Identifier: com.github.smithjw.install.desktoppr
+ParentRecipe: com.github.smithjw.pkg.desktoppr
+MinimumVersion: '2.9'
+
+Input:
+  NAME: desktoppr
+  SOFTWARE_TITLE: '%NAME%'
+
+Process:
+  - Processor: Installer
