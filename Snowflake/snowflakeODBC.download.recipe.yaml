@@ -12,7 +12,7 @@ Input:
 Process:
   - Processor: URLTextSearcher
     Arguments:
-      re_pattern: snowflake_odbc_mac_64universal-([0-9]+\.[0-9]+\.[0-9]+).dmg
+      re_pattern: snowflake-odbc-([0-9]+\.[0-9]+\.[0-9]+)\.universal\.dmg
       result_output_var_name: version
       url: '%BASE_URL%/index.html'
 
@@ -20,7 +20,7 @@ Process:
     Arguments:
       download_missing_file: '%DOWNLOAD_MISSING_FILE%'
       fetch_filename: true
-      url: '%BASE_URL%/snowflake_odbc_mac_64universal-%version%.dmg'
+      url: '%BASE_URL%/snowflake-odbc-%version%.universal.dmg'
 
   - Processor: EndOfCheckPhase
 
