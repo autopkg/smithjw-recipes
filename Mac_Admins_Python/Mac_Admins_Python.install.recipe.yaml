@@ -1,0 +1,46 @@
+Description: |
+  Downloads the most recent signed release pkg of macadmins/python from GitHub, then installs.
+
+  The release pkg's Distribution file has no hostArchitectures (macadmins/python issue 85), so on
+  Apple silicon without Rosetta 2, macOS 26 refuses to install it, although the payload is
+  universal. After the download recipe verifies the pkg's signature, this recipe unpacks it,
+  flattens its one component package and installs that. A component package has no Distribution
+  file, so nothing asks for Rosetta 2. The component package is unsigned.
+
+  Unlike the download recipe, this recipe sets INCLUDE_PRERELEASES to an empty string, so only
+  full releases are installed. To install the latest pre-release, set INCLUDE_PRERELEASES to a
+  non-empty string (such as 'True').
+
+  The download recipe stops processing when the download is unchanged, so a run whose cached
+  download is current installs nothing. To install from the cached download again (for example
+  after a failed install, or after Python was removed), set
+  BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED to 'True'.
+Identifier: com.github.smithjw.install.Mac_Admins_Python
+ParentRecipe: com.github.smithjw.pkg.Mac_Admins_Python
+MinimumVersion: '2.9'
+
+Input:
+  NAME: Mac Admins Python
+  SOFTWARE_TITLE: Mac_Admins_Python
+  INCLUDE_PRERELEASES: ''
+
+Process:
+  - Processor: FlatPkgUnpacker
+    Arguments:
+      flat_pkg_path: '%pkg_path%'
+      destination_path: '%RECIPE_CACHE_DIR%/unpack'
+
+  - Processor: FlatPkgPacker
+    Arguments:
+      source_flatpkg_dir: '%RECIPE_CACHE_DIR%/unpack/python_recommended_signed-%version%.pkg'
+      destination_pkg: '%RECIPE_CACHE_DIR%/%SOFTWARE_TITLE%-%version%-component.pkg'
+
+  - Processor: com.github.smithjw.processors/FriendlyPathDeleter
+    Arguments:
+      fail_deleter_silently: true
+      path_list:
+        - '%RECIPE_CACHE_DIR%/unpack'
+
+  - Processor: Installer
+    Arguments:
+      pkg_path: '%RECIPE_CACHE_DIR%/%SOFTWARE_TITLE%-%version%-component.pkg'
